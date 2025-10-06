@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>یه سوال مهم 😏</title>
+<style>
+:root{
+  --bg:#0f1724; --card:#071028; --accent:#7c3aed; --muted:#b7c4d9;
+}
+html,body{margin:0;padding:0;height:100%;font-family:"Vazirmatn",system-ui,-apple-system,"Segoe UI",Roboto,Arial;}
+body{
+  display:flex;justify-content:center;align-items:center;
+  background:
+    radial-gradient(1000px 500px at 10% 10%, rgba(124,58,237,0.08), transparent 8%),
+    radial-gradient(700px 300px at 90% 90%, rgba(6,182,212,0.04), transparent 6%),
+    var(--bg);
+  color:#e6eef8;
+  padding:32px;
+}
+.card{
+  width:min(720px,94vw);
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:18px;padding:28px;box-shadow:0 12px 40px rgba(2,6,23,0.7);text-align:center;
+}
+h1{margin:0 0 8px;font-size:26px;}
+p{margin:0 0 18px;color:var(--muted);}
+.btn{
+  display:inline-block;padding:12px 20px;border-radius:12px;border:none;font-size:16px;
+  cursor:pointer;margin:10px 8px;box-shadow:0 8px 20px rgba(0,0,0,0.35);
+}
+.btn-yes{background:linear-gradient(90deg,var(--accent),#06b6d4);color:#fff;}
+.btn-no{background:#111827;color:#fff;position:relative;}
+.note{font-size:13px;color:var(--muted);margin-top:12px;}
+#stage{margin-top:18px;min-height:120px;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+.small-link{
+  display:block;margin-top:12px;color:#ff6fcf;cursor:pointer;
+  font-size:16px;font-weight:600;
+}
+.no-wrap{display:inline-block;position:relative;}
+.floating{transition: transform 0.18s ease;}
+.reply-card{background:rgba(255,255,255,0.02);padding:18px;border-radius:12px;max-width:620px;}
+img.reveal-img{max-width:90%;border-radius:10px;margin-top:12px;border:4px solid rgba(255,255,255,0.03);}
+@media (max-width:420px){
+  .btn{font-size:15px;padding:10px 14px;}
+  h1{font-size:20px;}
+  .small-link{font-size:14px;}
+  .reply-card{padding:14px;}
+}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>یه سوال فوری 😏</h1>
+<p>لطفاً فقط راستشو بگو — هیچ فشاری نیست، فقط یه امتحان کوچیک!</p>
+
+<div id="initial">
+  <div id="stage">
+    <div class="reply-card">
+      <div style="font-size:18px;font-weight:600;margin-bottom:12px;">منو دوست داری یا نه؟</div>
+      <div>
+        <button id="yesBtn" class="btn btn-yes">اره</button>
+        <span class="no-wrap">
+          <button id="noBtn" class="btn btn-no floating">نه</button>
+        </span>
+      </div>
+      <div class="note">اینجا بزنی «نه» — ببینم حواست باشه 😏</div>
+    </div>
+  </div>
+</div>
+
+<div id="next" style="display:none;">
+  <div class="reply-card">
+    <div style="font-size:17px;font-weight:700;">خُوب، من از همون اول می‌دونستم که دوستم داری</div>
+    <p style="margin-top:8px;color:var(--muted);">ولی من ندارم — متاسفم.</p>
+    <div style="margin-top:10px;">
+      <button id="exitBtn" class="btn" style="background:#111827;color:#fff;">خروج</button>
+    </div>
+    <div class="small-link" id="dangerLink">
+      ترجیح میدم اینو نزنی — به نفعت نیست، ولی اگه زدی باقی پیامد‌ها با خودته
+    </div>
+  </div>
+</div>
+
+<div id="insultStage" style="display:none;margin-top:14px;">
+  <div class="reply-card">
+    <div style="font-size:17px;font-weight:700;color:#ffb4c3;">تو خیلی خُری</div>
+    <div style="margin-top:10px;">
+      <button id="showPicBtn" class="btn btn-yes">اگه میخوای عکستو ببینی روی این دکمه بزن</button>
+    </div>
+    <div id="picWrap" style="margin-top:12px;display:none;">
+      <img class="reveal-img" id="donkeyImg" alt="تصویر خر" src="https://upload.wikimedia.org/wikipedia/commons/8/88/Donkey_%281246936%29.jpg">
+      <div class="note" style="margin-top:10px;">عکس از Wikimedia Commons (Public Domain)</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+const noBtn=document.getElementById('noBtn');
+const yesBtn=document.getElementById('yesBtn');
+const initial=document.getElementById('initial');
+const next=document.getElementById('next');
+const stage=document.getElementById('stage');
+const dangerLink=document.getElementById('dangerLink');
+const insultStage=document.getElementById('insultStage');
+const showPicBtn=document.getElementById('showPicBtn');
+const picWrap=document.getElementById('picWrap');
+
+// دکمه نه
+function moveNoBtn(){
+  const dx=(Math.random()*220-110);
+  const dy=(Math.random()*60-30);
+  noBtn.style.transform=`translate(${dx}px,${dy}px) rotate(${(Math.random()*20-10)}deg)`;
+}
+function addNoMessage(msg){
+  const note=document.createElement('div');
+  note.textContent=msg;
+  note.style.fontSize='13px'; note.style.color='#ffd7d7'; note.style.marginTop='8px';
+  stage.appendChild(note);
+  setTimeout(()=>note.remove(),1800);
+}
+noBtn.addEventListener('mouseover',moveNoBtn);
+noBtn.addEventListener('click',e=>{e.preventDefault(); moveNoBtn(); addNoMessage('اینجا بزنی نه من می‌بینم — جدی نزن 😅');});
+noBtn.addEventListener('touchstart',e=>{e.preventDefault(); moveNoBtn(); addNoMessage('نه؟ راستشو بگو 😂');});
+noBtn.addEventListener('keydown',e=>e.preventDefault());
+
+// دکمه اره
+yesBtn.addEventListener('click',()=>{
+  initial.style.display='none';
+  next.style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+// دکمه خروج
+document.getElementById('exitBtn').addEventListener('click',()=>{
+  insultStage.style.display='block';
+  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+});
+
+// لینک هشدار
+dangerLink.addEventListener('click',()=>{
+  insultStage.style.display='block';
+  setTimeout(()=>insultStage.scrollIntoView({behavior:'smooth',block:'center'}),120);
+});
+
+// دکمه نمایش عکس
+showPicBtn.addEventListener('click',()=>{
+  picWrap.style.display='block';
+  setTimeout(()=>document.getElementById('donkeyImg').scrollIntoView({behavior:'smooth',block:'center'}),80);
+});
+</script>
+</body>
+</html>
